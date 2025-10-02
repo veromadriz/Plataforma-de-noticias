@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <link rel="stylesheet" href="estilazos.css">
+</head>
+<body>
+    <br>
+    <br>
+    <br>
+  <div class="main-container">
+    <div class="form-card">
+      <h2>Login</h2>
+      <div class="form-container">
+        <input type="email" id="loginEmail" placeholder="Escriba su correo" required>
+        <input type="password" id="loginPassword" placeholder="Escriba su contraseña" required>
+        <button onclick="login()">Ingresar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    async function login() {
+      const datos = {
+        email: document.getElementById("loginEmail").value,
+        clave: document.getElementById("loginPassword").value
+      };
+
+      try {
+        const respuesta = await fetch('/api/usuarios/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(datos)
+        });
+
+        if (!respuesta.ok) {
+          const error = await respuesta.json();
+          alert(error.error || "Error en login");
+          return;
+        }
+
+        const resultado = await respuesta.json();
+        alert("Login exitoso!");
+        // aquí puedes redirigir, por ejemplo:
+        window.location.href = "noticias.html";
+      } catch (err) {
+        console.error("Error unu:", err);
+        alert("❌ Error en el servidor");
+      }
+    }
+  </script>
+</body>
+</html>

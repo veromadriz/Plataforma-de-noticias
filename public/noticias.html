@@ -1,0 +1,59 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Noticias Report</title>
+  <link rel="stylesheet" href="estilazos.css">
+</head>
+<body>
+
+  <!-- Botón flotante -->
+  <button id="abrirPopup">+</button>
+
+  <!-- Popup para añadir noticia -->
+  <div id="popupNoticia" class="popup">
+    <div class="popup-contenido">
+      <h1>Añadir Noticia</h1>
+      <form id="formNoticia">
+        <label for="titulo">Título:</label>
+        <input type="text" id="titulo" required>
+
+        <label for="fecha">Fecha de Creación:</label>
+        <input type="date" id="fecha" required>
+
+        <label for="contenido">Contenido:</label>
+        <textarea id="contenido" rows="4" required></textarea>
+
+        <label for="imagen">Enlace de imagen:</label>
+        <input type="url" id="imagen" placeholder="https://ejemplo.com/imagen.jpg" required>
+
+        <button type="submit">Publicar Noticia</button>
+      </form>
+      <br>
+      <button id="cerrarPopup">Cerrar</button>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- Contenedor de noticias -->
+  <h2>Noticias Publicadas</h2>
+  <div id="listaNoticias"></div>
+
+  <!-- Script externo -->
+  <script src="noticias.js"></script>
+
+  <!-- Script para abrir/cerrar popup -->
+  <script>
+    document.getElementById("abrirPopup").addEventListener("click", () => {
+      document.getElementById("popupNoticia").style.display = "block";
+    });
+
+    document.getElementById("cerrarPopup").addEventListener("click", () => {
+      document.getElementById("popupNoticia").style.display = "none";
+    });
+  </script>
+
+</body>
+</html>

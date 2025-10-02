@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro</title>
+    <link rel="stylesheet" href="estilazos.css">
+</head>
+<body>
+<br>
+<br>
+  <div class="main-container">
+    <div class="form-card">
+      <h2>Registro</h2>
+      <div class="form-container">
+        <input type="text" id="inputnombre" placeholder="Escriba su nombre">
+        <input type="email" id="inputemail" placeholder="Escriba su correo">
+        <input type="password" id="inputpassword" placeholder="Escriba su contraseña">
+        <button id="Registrar" onclick="registrar()">Registrar</button>
+      </div>
+    </div>
+  </div>
+</body>
+
+
+<script>
+async function registrar() {
+    const datos = {
+        nombre: document.getElementById("inputnombre").value,
+        email: document.getElementById("inputemail").value,
+        clave: document.getElementById("inputpassword").value
+    };
+
+    try {
+        const respuesta = await fetch('/api/Usuarios', { // ruta corregida
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(datos)
+        });
+
+        if (!respuesta.ok) {
+            const error = await respuesta.json();
+            throw new Error(error.error || 'Error en la solicitud');
+        }
+
+        const resultado = await respuesta.json();
+        console.log('Usuario creado:', resultado);
+
+        alert(" Usuario registrado correctamente");
+        window.location.href = "login.html"; // redirige a login
+
+    } catch (err) {
+        console.error(err);
+        alert(" Error: " + err.message);
+    }
+}
+</script>
+</body>
+</html>
